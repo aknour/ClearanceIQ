@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearanceIQ — FDA AI Device Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo-block">
+        <span class="logo-text">ClearanceIQ</span>
+        <span class="logo-tag">FDA AI Device Intelligence</span>
+      </div>
+      <div class="header-meta">
+        <span class="live-dot"></span>
+        <span class="live-label">Live FDA Data · 1995–2026</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">The FDA has cleared</p>
+    <div class="hero-stat">
+      <span class="hero-number" id="heroNumber">—</span>
+      <span class="hero-unit">AI-powered medical devices</span>
+    </div>
+    <p class="hero-sub">
+      92% of them cleared in the last 6 years. Here's what the data actually looks like.
+    </p>
+  </section>
+
+  <!-- LOADING -->
+  <div id="loading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading FDA dataset…</p>
+  </div>
+
+  <!-- DASHBOARD -->
+  <main id="dashboard" style="display:none;">
+
+    <!-- KPI CARDS -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-value mono" id="kpiTotal">—</div>
+        <div class="kpi-label">Total AI devices cleared</div>
+        <div class="kpi-sub">since 1995</div>
+      </div>
+      <div class="kpi-card kpi-accent">
+        <div class="kpi-value mono" id="kpi2025">—</div>
+        <div class="kpi-label">Cleared in 2025</div>
+        <div class="kpi-sub">record year</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value mono" id="kpiPathway">—</div>
+        <div class="kpi-label">Go through 510(k)</div>
+        <div class="kpi-sub">not PMA or De Novo</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value mono" id="kpiRadiology">—</div>
+        <div class="kpi-label">Are radiology devices</div>
+        <div class="kpi-sub">most dominant specialty</div>
+      </div>
+    </section>
+
+    <!-- INSIGHTS -->
+    <section class="insights-section">
+      <h2 class="section-title">Key Takeaways</h2>
+      <div class="insights-grid" id="insightsGrid"></div>
+    </section>
+
+    <!-- CLEARANCES BY YEAR -->
+    <section class="chart-section">
+      <div class="chart-header">
+        <h2 class="section-title">AI Device Clearances by Year</h2>
+        <p class="chart-note">Showing 2015–2026 · 2026 is year-to-date</p>
+      </div>
+      <div class="chart-wrap chart-wrap--tall">
+        <canvas id="yearChart"></canvas>
+      </div>
+    </section>
+
+    <!-- TWO COLUMN -->
+    <div class="two-col">
+
+      <!-- PATHWAYS -->
+      <section class="chart-section">
+        <div class="chart-header">
+          <h2 class="section-title">Regulatory Pathways</h2>
+          <p class="chart-note">510(k), De Novo, PMA</p>
+        </div>
+        <div class="chart-wrap chart-wrap--square">
+          <canvas id="pathwayChart"></canvas>
+        </div>
+        <div id="pathwaySummary" class="pathway-summary"></div>
+      </section>
+
+      <!-- SPECIALTIES -->
+      <section class="chart-section">
+        <div class="chart-header">
+          <h2 class="section-title">Where AI Is Being Adopted</h2>
+          <p class="chart-note">By medical specialty</p>
+        </div>
+        <div class="chart-wrap chart-wrap--tall">
+          <canvas id="specialtyChart"></canvas>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- TOP COMPANIES -->
+    <section class="chart-section">
+      <div class="chart-header">
+        <h2 class="section-title">Companies With the Most FDA AI Clearances</h2>
+        <p class="chart-note">Top 10 by total clearances · all time</p>
+      </div>
+      <div class="chart-wrap chart-wrap--tall">
+        <canvas id="companyChart"></canvas>
+      </div>
+    </section>
+
+    <!-- DATA SOURCE -->
+    <section class="meta-section">
+      <div class="meta-grid">
+        <div class="meta-block">
+          <h3>Data Source</h3>
+          <p>
+            Data sourced from the FDA's publicly available
+            <a href="https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-enabled-device-software-functions" target="_blank" rel="noopener">
+              Artificial Intelligence-Enabled Medical Device database
+            </a>.
+            Dataset covers all FDA-cleared AI/ML-enabled medical devices from 1995 through mid-2026.
+          </p>
+          <p>
+            Clearance pathway determined by submission number prefix:
+            K = 510(k), DEN = De Novo, P = PMA.
+          </p>
+        </div>
+        <div class="meta-block">
+          <h3>About the Creator</h3>
+          <p>
+            Built by <strong>Ahmed Nour</strong>, a regulatory and product operations professional
+            with experience across Abbott Diabetes Care (FreeStyle Libre, Lingo CGM platforms),
+            Genentech, and BioMarin.
+          </p>
+          <p>
+            ClearanceIQ was created to make FDA AI/ML clearance data accessible
+            to founders, product managers, and investors navigating the digital health landscape.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
